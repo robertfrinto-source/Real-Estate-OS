@@ -2,6 +2,7 @@ import { Router } from "express";
 import { db, usersTable } from "@workspace/db";
 import { eq, and, ne } from "drizzle-orm";
 import { requireAuth } from "../middlewares/requireAuth";
+import { sanitizeUser } from "../lib/sanitize";
 
 const router = Router();
 
@@ -126,10 +127,5 @@ router.post("/users/:userId/reject", requireAuth, async (req, res): Promise<void
 
   res.json(sanitizeUser(updated));
 });
-
-function sanitizeUser(user: Record<string, unknown>) {
-  const { passwordHash: _ph, ...safe } = user as { passwordHash?: string } & Record<string, unknown>;
-  return safe;
-}
 
 export default router;

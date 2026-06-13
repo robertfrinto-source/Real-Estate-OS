@@ -5,6 +5,7 @@
  * Real Estate CRM API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { RegisterInputRole } from './registerInputRole';
 
 export interface RegisterInput {
   /** @minLength 2 */
@@ -14,4 +15,7 @@ export interface RegisterInput {
   password: string;
   /** @nullable */
   phone?: string | null;
+  role: RegisterInputRole;
+  /** @nullable */
+  teamLeaderId?: string | null;
 }

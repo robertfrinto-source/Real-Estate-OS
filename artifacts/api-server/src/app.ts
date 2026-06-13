@@ -2,8 +2,10 @@ import express, { type Express } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import pinoHttp from "pino-http";
+import passport from "passport";
 import router from "./routes";
 import { logger } from "./lib/logger";
+import { configurePassport } from "./lib/passport";
 
 const app: Express = express();
 
@@ -36,6 +38,9 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+configurePassport();
+app.use(passport.initialize());
 
 app.use("/api", router);
 

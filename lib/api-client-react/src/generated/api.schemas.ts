@@ -17,6 +17,17 @@ export interface SuccessResponse {
   success: boolean;
 }
 
+export type RegisterInputRole = typeof RegisterInputRole[keyof typeof RegisterInputRole];
+
+
+export const RegisterInputRole = {
+  ceo: 'ceo',
+  admin: 'admin',
+  director: 'director',
+  team_leader: 'team_leader',
+  sales: 'sales',
+} as const;
+
 export interface RegisterInput {
   /** @minLength 2 */
   name: string;
@@ -25,6 +36,33 @@ export interface RegisterInput {
   password: string;
   /** @nullable */
   phone?: string | null;
+  role: RegisterInputRole;
+  /** @nullable */
+  teamLeaderId?: string | null;
+}
+
+export interface VerifyEmailInput {
+  email: string;
+  /**
+     * @minLength 6
+     * @maxLength 6
+     */
+  code: string;
+}
+
+export interface ForgotPasswordInput {
+  email: string;
+}
+
+export interface ResetPasswordInput {
+  token: string;
+  /** @minLength 6 */
+  password: string;
+}
+
+export interface TeamLeaderOption {
+  id: string;
+  name: string;
 }
 
 export interface LoginInput {

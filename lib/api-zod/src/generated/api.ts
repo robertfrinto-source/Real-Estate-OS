@@ -29,7 +29,9 @@ export const RegisterBody = zod.object({
   "name": zod.string().min(registerBodyNameMin),
   "email": zod.string().email(),
   "password": zod.string().min(registerBodyPasswordMin),
-  "phone": zod.string().nullish()
+  "phone": zod.string().nullish(),
+  "role": zod.enum(['ceo', 'admin', 'director', 'team_leader', 'sales']),
+  "teamLeaderId": zod.string().nullish()
 })
 
 
@@ -86,6 +88,63 @@ export const GetMeResponse = zod.object({
   "lastActiveAt": zod.string().nullish(),
   "createdAt": zod.string()
 })
+
+
+/**
+ * @summary Verify email with 6-digit code
+ */
+export const verifyEmailBodyCodeMin = 6;
+export const verifyEmailBodyCodeMax = 6;
+
+
+
+export const VerifyEmailBody = zod.object({
+  "email": zod.string().email(),
+  "code": zod.string().min(verifyEmailBodyCodeMin).max(verifyEmailBodyCodeMax)
+})
+
+export const VerifyEmailResponse = zod.object({
+  "success": zod.boolean()
+})
+
+
+/**
+ * @summary Request password reset email
+ */
+export const ForgotPasswordBody = zod.object({
+  "email": zod.string().email()
+})
+
+export const ForgotPasswordResponse = zod.object({
+  "success": zod.boolean()
+})
+
+
+/**
+ * @summary Reset password using token
+ */
+export const resetPasswordBodyPasswordMin = 6;
+
+
+
+export const ResetPasswordBody = zod.object({
+  "token": zod.string(),
+  "password": zod.string().min(resetPasswordBodyPasswordMin)
+})
+
+export const ResetPasswordResponse = zod.object({
+  "success": zod.boolean()
+})
+
+
+/**
+ * @summary List active team leaders (for register form)
+ */
+export const ListTeamLeadersResponseItem = zod.object({
+  "id": zod.string(),
+  "name": zod.string()
+})
+export const ListTeamLeadersResponse = zod.array(ListTeamLeadersResponseItem)
 
 
 /**

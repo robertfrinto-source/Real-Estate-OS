@@ -46,6 +46,16 @@ export const usersTable = pgTable(
     approvedAt: timestamp("approved_at", { withTimezone: true }),
     rejectedAt: timestamp("rejected_at", { withTimezone: true }),
     rejectionReason: text("rejection_reason"),
+    // Email verification
+    emailVerifiedAt: timestamp("email_verified_at", { withTimezone: true }),
+    verifyToken: varchar("verify_token", { length: 10 }),
+    verifyTokenExpires: timestamp("verify_token_expires", { withTimezone: true }),
+    // Password reset
+    resetToken: text("reset_token"),
+    resetTokenExpires: timestamp("reset_token_expires", { withTimezone: true }),
+    // OAuth
+    oauthProvider: varchar("oauth_provider", { length: 20 }),
+    oauthId: varchar("oauth_id", { length: 255 }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true })
       .notNull()
@@ -56,6 +66,7 @@ export const usersTable = pgTable(
     index("users_role_idx").on(table.role),
     index("users_status_idx").on(table.status),
     index("users_team_leader_idx").on(table.teamLeaderId),
+    index("users_oauth_idx").on(table.oauthProvider, table.oauthId),
   ]
 );
 
